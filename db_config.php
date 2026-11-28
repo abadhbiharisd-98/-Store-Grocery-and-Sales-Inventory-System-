@@ -6,7 +6,7 @@
  */
 
 class DatabaseConnection {
-    // PHP 8.x: Properties declared without dynamic function calls to avoid fatal errors
+    // PHP 8.x: Properties declared without dynamic function calls
     private $server;
     private $port;
     private $username;
@@ -17,10 +17,10 @@ class DatabaseConnection {
     private $mysqli = null;
 
     public function __construct() {
-        // Safe runtime initialization inside constructor for PHP 8.x compatibility
-        $this->server = getenv('DB_SERVER') ?: (getenv('DB_HOST') ?: 'localhost');
-        $this->port = (int)(getenv('DB_PORT') ?: 3306);
-        $this->username = getenv('DB_USERNAME') ?: (getenv('DB_USER') ?: 'root');
+        // Safe runtime initialization with Aiven Cloud parameters
+        $this->server = getenv('DB_SERVER') ?: (getenv('DB_HOST') ?: 'mysql-32d19a6e-abadhbihari-33eb.f.aivencloud.com');
+        $this->port = (int)(getenv('DB_PORT') ?: 12893);
+        $this->username = getenv('DB_USERNAME') ?: (getenv('DB_USER') ?: 'avnadmin');
         
         $envPass = getenv('DB_PASSWORD');
         if ($envPass === false) {
@@ -35,8 +35,8 @@ class DatabaseConnection {
         if ($sslEnv !== false && $sslEnv !== '') {
             $this->ssl = filter_var($sslEnv, FILTER_VALIDATE_BOOLEAN);
         } else {
-            // Auto-enable SSL if host is remote (like *.aivencloud.com) or custom port is used
-            $this->ssl = ($this->server !== 'localhost' && $this->server !== '127.0.0.1');
+            // Auto-enable SSL for Aiven Cloud or remote host
+            $this->ssl = true;
         }
     }
 

@@ -115,7 +115,8 @@ if (isset($_POST['action']) && $_POST['action'] === 'import') {
             try {
                 $sqlContent = file_get_contents($sqlPath);
                 
-                // Disable foreign key checks for clean import
+                // Disable foreign key checks & primary key requirements for clean import
+                $pdo->exec("SET SESSION sql_require_primary_key = 0;");
                 $pdo->exec("SET FOREIGN_KEY_CHECKS = 0;");
                 $pdo->exec("SET SQL_MODE = 'NO_AUTO_VALUE_ON_ZERO';");
                 $pdo->exec("SET NAMES utf8mb4;");

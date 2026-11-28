@@ -27,13 +27,13 @@ A production-ready, cloud-optimized Web Application for Grocery and Sales Invent
 
 Configure the following environment variables in your Render Dashboard (`Environment` tab):
 
-| Variable Name | Description | Example Value |
+| Variable Name | Description | Pre-configured Aiven Value |
 | :--- | :--- | :--- |
-| `DB_SERVER` | Aiven MySQL Service URI / Host | `mysql-3c7xxxx-project.aivencloud.com` |
-| `DB_PORT` | Aiven Cloud Custom 5-digit Port | `26284` |
+| `DB_SERVER` | Aiven MySQL Service Host | `mysql-32d19a6e-abadhbihari-33eb.f.aivencloud.com` |
+| `DB_PORT` | Aiven Cloud Custom 5-digit Port | `12893` |
 | `DB_USERNAME` | Database User | `avnadmin` |
-| `DB_PASSWORD` | Database Password | `AVNS_xxxxxxxxxxxx` |
-| `DB_NAME` | Database Name | `defaultdb` or `inventory` |
+| `DB_PASSWORD` | Database Password | *(Your Aiven Cloud Password)* |
+| `DB_NAME` | Database Name | `inventory` |
 | `DB_SSL` | Enforce SSL encryption flag | `true` |
 | `BASE_URL` | Application root URL (optional) | `https://your-app.onrender.com` |
 
