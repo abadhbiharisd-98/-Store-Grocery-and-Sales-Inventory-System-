@@ -12,7 +12,7 @@ if ($a === '' || $b === '') {
 try {
     if (!isset($db) || $db === null) {
         error_log("new_login.php: Database connection not available");
-        echo 0;
+        echo 'db_error';
         exit();
     }
 
@@ -34,6 +34,6 @@ try {
     }
 } catch (Exception $e) {
     error_log("Login error in new_login.php: " . $e->getMessage());
-    echo 0;
+    echo 'db_error';
 }
 ?>

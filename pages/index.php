@@ -149,12 +149,17 @@
     						}
     					})
     					.done(function(donard){
-    						if (donard == 0){
-    							$('#alert-msg').html('<div class="alert alert-danger">Incorrect username or password!</div>');
-    						}else{
+    						if (donard == 1){
     							$("#btn-login").html('<img src="loading.gif" /> &nbsp; Signing In ...');
     							setTimeout(' window.location.href = "home.php"; ',2000);
+    						}else if (donard == 'db_error'){
+    							$('#alert-msg').html('<div class="alert alert-danger">Database error! Check <a href="../db_setup.php" target="_blank" style="text-decoration: underline; font-weight: bold;">db_setup.php</a></div>');
+    						}else{
+    							$('#alert-msg').html('<div class="alert alert-danger">Incorrect username or password!</div>');
     						}
+    					})
+    					.fail(function(xhr, status, error){
+    						$('#alert-msg').html('<div class="alert alert-danger">Network error: ' + error + '</div>');
     					});
     				}
     			});
@@ -180,12 +185,17 @@
     						}
     					})
     					.done(function(donard){
-    						if (donard == 0){
-    							$('#alert-msg1').html('<div class="alert alert-danger">Incorrect username or password!</div>');
-    						}else{
+    						if (donard == 1){
     							$("#btn").html('<img src="loading.gif" /> &nbsp; Signing In ...');
     							setTimeout(' window.location.href = "cashier/sales.php?id=cash&invoice=<?php echo $finalcode ?>"; ',2000);
+    						}else if (donard == 'db_error'){
+    							$('#alert-msg1').html('<div class="alert alert-danger">Database error! Check <a href="../db_setup.php" target="_blank" style="text-decoration: underline; font-weight: bold;">db_setup.php</a></div>');
+    						}else{
+    							$('#alert-msg1').html('<div class="alert alert-danger">Incorrect username or password!</div>');
     						}
+    					})
+    					.fail(function(xhr, status, error){
+    						$('#alert-msg1').html('<div class="alert alert-danger">Network error: ' + error + '</div>');
     					});
     				}
     			});
