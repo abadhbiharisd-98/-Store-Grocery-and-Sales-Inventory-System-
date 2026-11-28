@@ -137,8 +137,11 @@ require_once('auth.php');
 						$query->execute(array($today));
 						$fetch = $query->fetchAll();
 
+						$data = 0;
 						foreach ($fetch as $key => $value) {
-							$data = $value['sum(amount)'];
+							if (isset($value['sum(amount)']) && $value['sum(amount)'] !== null) {
+								$data = $value['sum(amount)'];
+							}
 						}
 						$json = json_encode($data);
 						?>
@@ -182,7 +185,7 @@ require_once('auth.php');
 				AND
 				products.expiration_date <= DATE_ADD(DATE(now()), INTERVAL 1 MONTH)";
 				$query = $db->prepare($sql);
-				$query->execute(array($today));
+				$query->execute();
 				$fetch = $query->fetchAll();
 				$rowcount = $query->rowcount();
 				?>
@@ -196,7 +199,7 @@ require_once('auth.php');
 			$today = date('Y-m-d');
 			$sql = "SELECT due_date FROM sales WHERE DATE(due_date) = DATE( DATE_SUB( NOW() , INTERVAL 1 DAY ) )";
 			$query = $db->prepare($sql);
-			$query->execute(array($today));
+			$query->execute();
 			$fetch = $query->fetchAll();
 			$rowcount = $query->rowcount();
 			?>

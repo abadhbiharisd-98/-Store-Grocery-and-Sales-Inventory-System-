@@ -84,7 +84,7 @@ require_once('auth.php');
                           $today = date('Y-m-d');
                           $sql = "SELECT * FROM sales WHERE DATE(due_date) = DATE( DATE_SUB( NOW() , INTERVAL 1 DAY ) )";
                           $query = $db->prepare($sql);
-                          $query->execute(array($today));
+                          $query->execute();
                           for($i=0; $row = $query->fetch(); $i++)
                           {
                             ?>
