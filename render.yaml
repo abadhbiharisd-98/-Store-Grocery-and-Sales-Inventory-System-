@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: cure-grocery-sales-system
+    env: docker
+    plan: free
+    region: oregon
+    dockerContext: .
+    dockerfilePath: Dockerfile
+    healthCheckPath: /pages/index.php
+    envVars:
+      - key: DB_SERVER
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: inventory
+      - key: DB_SSL
+        value: "true"
+      - key: BASE_URL
+        sync: false
