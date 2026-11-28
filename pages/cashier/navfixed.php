@@ -37,7 +37,11 @@ $finalcode='RS-'.createRandomPassword();
 	<!-- /.navbar-header -->
 
 	<ul class="nav navbar-top-links navbar-right">
-	Welcome:<strong> <?php echo $session_cashier_name; ?></strong>      
+		<li style="display: inline-block; padding: 14px 15px; font-weight: 600; color: #2c3e50; font-size: 14px;">
+			<i class="fa fa-clock-o text-primary"></i> <span id="cashier_live_clock">--:--:--</span> &nbsp;|&nbsp; 
+			<i class="fa fa-calendar text-primary"></i> <span><?php echo date('d-m-Y (D)'); ?></span>
+		</li>
+		<li style="display: inline-block; padding: 14px 10px; font-weight: 600;">Welcome:<strong> <?php echo $session_cashier_name; ?></strong></li>      
 		<li class="dropdown">
 			<a class="dropdown-toggle" data-toggle="dropdown" href="#">
 				<i class="fa fa-user fa-fw"></i> <i class="fa fa-caret-down"></i>
@@ -72,3 +76,22 @@ $finalcode='RS-'.createRandomPassword();
 			</div>
 			<!-- /.navbar-static-side -->
 		</nav>
+
+<script type="text/javascript">
+function updateCashierClock() {
+    var now = new Date();
+    var hours = now.getHours();
+    var minutes = now.getMinutes();
+    var seconds = now.getSeconds();
+    var ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+    minutes = minutes < 10 ? '0' + minutes : minutes;
+    seconds = seconds < 10 ? '0' + seconds : seconds;
+    var timeStr = hours + ':' + minutes + ':' + seconds + ' ' + ampm;
+    var el = document.getElementById('cashier_live_clock');
+    if (el) el.innerHTML = timeStr;
+}
+setInterval(updateCashierClock, 1000);
+updateCashierClock();
+</script>

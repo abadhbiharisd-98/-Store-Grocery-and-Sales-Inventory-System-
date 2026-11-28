@@ -23,7 +23,6 @@
  			<?php
  			include('connect.php');
  			$result = $db->prepare("SELECT * FROM supliers");
- 			$result->bindParam(':userid', $res);
  			$result->execute();
  			for($i=0; $row = $result->fetch(); $i++){
  				?>

@@ -113,25 +113,31 @@ require_once('auth.php');
 				<div id="orayt">
 					<a class="list-group-item">
 						<?php
-						function formatMoney($number, $fractional=false) {
-							if ($fractional) {
-								$number = sprintf('%.2f', $number);
-							}
-							while (true) {
-								$replaced = preg_replace('/(-?\d+)(\d\d\d)/', '$1,$2', $number);
-								if ($replaced != $number) {
-									$number = $replaced;
-								} else {
-									break;
+						if (!function_exists('formatMoney')) {
+							function formatMoney($number, $fractional=false) {
+								if ($number === null || $number === '') {
+									$number = 0;
 								}
+								if ($fractional) {
+									$number = sprintf('%.2f', $number);
+								}
+								while (true) {
+									$replaced = preg_replace('/(-?\d+)(\d\d\d)/', '$1,$2', $number);
+									if ($replaced != $number) {
+										$number = $replaced;
+									} else {
+										break;
+									}
+								}
+								return $number;
 							}
-							return $number;
 						}
 						?>
 
 						<?php 
 						include('connect.php');
 						$today = date('m/d/Y');
+						$today_display = date('d-m-Y');
 						$sql = "SELECT sum(amount) FROM sales WHERE date = ?";
 						$query = $db->prepare($sql);
 						$query->execute(array($today));
@@ -148,7 +154,7 @@ require_once('auth.php');
 
 						<?php echo "<font style = 'color:black;'>Total Sales For Today:  </font>";
 						echo "<font style = 'color:red;'>Php" . formatMoney($data, true) . "</font>" . " ";
-						echo  $today;  ?> 
+						echo  $today_display;  ?> 
 
 					</a>
 					<a class="list-group-item" href ="view_productqty.php">
@@ -173,7 +179,7 @@ require_once('auth.php');
 					$fetch = $query->fetchAll();
 					$rowcount = $query->rowcount();
 					?>
-					[<?php echo $rowcount;?>]  <?php echo "$today" ?> 
+					[<?php echo $rowcount;?>]  <?php echo date('d-m-Y'); ?> 
 				</span>
 			</a>
 			<a class="list-group-item" href ="view_exproduct.php">
@@ -189,7 +195,7 @@ require_once('auth.php');
 				$fetch = $query->fetchAll();
 				$rowcount = $query->rowcount();
 				?>
-				[<?php echo $rowcount;?>]  <?php echo "$today" ?>   
+				[<?php echo $rowcount;?>]  <?php echo date('d-m-Y'); ?>   
 			</span>
 		</a>
 		<!--<a class="list-group-item"  href ="view_overdue.php">

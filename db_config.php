@@ -5,6 +5,30 @@
  * Fully compatible with PHP 8.x (safe constructor initialization)
  */
 
+// Safe helper for currency formatting
+if (!function_exists('formatMoney')) {
+    function formatMoney($number, $fractional = false) {
+        if ($number === null || $number === '') {
+            $number = 0;
+        }
+        if ($fractional) {
+            $number = sprintf('%.2f', $number);
+        }
+        while (true) {
+            $replaced = preg_replace('/(-?\d+)(\d\d\d)/', '$1,$2', $number);
+            if ($replaced != $number) {
+                $number = $replaced;
+            } else {
+                break;
+            }
+        }
+        return $number;
+    }
+}
+
+// Configure default timezone to Indian Standard Time (IST)
+date_default_timezone_set(getenv('TIMEZONE') ?: 'Asia/Kolkata');
+
 class DatabaseConnection {
     // PHP 8.x: Properties declared without dynamic function calls
     private $server;

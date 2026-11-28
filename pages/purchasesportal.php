@@ -79,7 +79,6 @@ require_once('auth.php');
     							<?php
     							include('connect.php');
     							$result = $db->prepare("SELECT * FROM products");
-    							$result->bindParam(':userid', $res);
     							$result->execute();
     							for($i=0; $row = $result->fetch(); $i++){
     								?>

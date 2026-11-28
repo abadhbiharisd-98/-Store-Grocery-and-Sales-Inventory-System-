@@ -32,7 +32,6 @@
 	<option><?php echo $row['supplier']; ?></option>
 	<?php
 	$results = $db->prepare("SELECT * FROM supliers");
-		$results->bindParam(':userid', $res);
 		$results->execute();
 		for($i=0; $rows = $results->fetch(); $i++){
 	?>
